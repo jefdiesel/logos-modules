@@ -1,12 +1,12 @@
 name: Release all modules
 
-# Umbrella workflow: releases every submodule in this catalog in
-# parallel. Useful for the initial bootstrap and for coordinated
-# "everything at once" releases.
+# Umbrella workflow: releases every module in this catalog in parallel.
+# Useful for the initial bootstrap and for coordinated "everything at
+# once" releases.
 #
-# The module list is DISCOVERED from `.gitmodules` at run time — add or
-# remove a submodule and this workflow tracks it automatically, no edits
-# here ever needed (the previous hand-maintained matrix is gone).
+# The module list is read from `modules.json` at run time: two of this
+# catalog's submodules hold several modules each, so one module per
+# submodule (what the template reads from `.gitmodules`) would miss them.
 #
 # Each module is released through the same _release-module.yml local
 # reusable workflow the per-module files use, so signing config stays
@@ -37,13 +37,14 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          # Every `path = submodules/<repo>` entry in .gitmodules.
-          paths="$(git config --file .gitmodules --get-regexp 'submodule\..*\.path$' 2>/dev/null \
-                   | awk '{print $2}' | sort -u || true)"
+          # Two submodules here hold several modules each (logos-names: the names
+          # module, the Names app and two mini-apps), so the modules are listed in
+          # modules.json rather than read one per submodule from .gitmodules.
+          paths="$(jq -r '.modules[]' modules.json | sort -u)"
           if [ -z "${paths}" ]; then
             echo 'matrix={"module_path":[]}' >> "$GITHUB_OUTPUT"
             echo 'count=0' >> "$GITHUB_OUTPUT"
-            echo "No submodules declared in .gitmodules — nothing to release."
+            echo "No modules listed in modules.json — nothing to release."
             exit 0
           fi
           matrix="$(printf '%s\n' ${paths} | jq -R . | jq -cs '{module_path: .}')"

@@ -16,3 +16,11 @@
 ; After cloning a fork, materialise the submodule working trees with:
 ;
 ;   git submodule update --init --recursive
+[submodule "submodules/logos-names"]
+	path = submodules/logos-names
+	url = https://github.com/jefdiesel/logos-names
+	branch = lez-0.4
+[submodule "submodules/lez-program-registry"]
+	path = submodules/lez-program-registry
+	url = https://github.com/jefdiesel/lez-program-registry
+	branch = main

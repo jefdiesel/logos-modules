@@ -1,0 +1,10 @@
+{
+  "comment": "The modules this catalog publishes, by path. Two of the submodules hold several modules each, so the release-all workflow reads this list instead of one module per submodule.",
+  "modules": [
+    "submodules/logos-names/basecamp-module",
+    "submodules/logos-names/basecamp",
+    "submodules/logos-names/apps/testimonial",
+    "submodules/logos-names/apps/faucet",
+    "submodules/lez-program-registry/module"
+  ]
+}

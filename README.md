@@ -1,3 +1,53 @@
+# LNS and the LEZ Program Registry: a Logos module catalog
+
+A module catalog for Logos Basecamp, forked from
+[`logos-co/logos-modules-release-base`](https://github.com/logos-co/logos-modules-release-base)
+and released with
+[`logos-co/logos-modules-release-action`](https://github.com/logos-co/logos-modules-release-action).
+
+**For the LEZ 0.4 testnet.** These builds talk to LEZ 0.4. Until the public 0.4 testnet
+launches, install Names for today's testnet from
+`https://logos-names.wrapit.workers.dev/basecamp/logos-repo.json` instead
+([how](https://github.com/jefdiesel/logos-names#readme)).
+
+## Add it to Basecamp
+
+**Settings** → **Package Repositories** → **Add a repository**, then paste:
+
+```
+https://raw.githubusercontent.com/jefdiesel/logos-modules/main/logos-repo.json
+```
+
+Then install from **Applications**.
+
+## What's in it
+
+| Package | Type | What it is | Source |
+|---|---|---|---|
+| `names` | core | LNS names: resolve, register and change names; posts, messages and payments as a name; the Names Wallet's accounts, tokens, fees and its Wallet Provider SDK for other apps | [logos-names `basecamp-module/`](https://github.com/jefdiesel/logos-names/tree/lez-0.4/basecamp-module) |
+| `names_ui` | ui_qml | The Names app: your names, posts, messages, Pay, Tokens, Accounts, and the approval sheet other apps' requests open in | [logos-names `basecamp/`](https://github.com/jefdiesel/logos-names/tree/lez-0.4/basecamp) |
+| `testimonial_ui` | ui_qml | A mini-app on the Wallet Provider SDK: post a testimonial on chain, approved in Names | [logos-names `apps/testimonial/`](https://github.com/jefdiesel/logos-names/tree/lez-0.4/apps/testimonial) |
+| `faucet_ui` | ui_qml | A mini-app on the Wallet Provider SDK: pick an account and ask a faucet for testnet tokens | [logos-names `apps/faucet/`](https://github.com/jefdiesel/logos-names/tree/lez-0.4/apps/faucet) |
+| `program_registry` | core | The LEZ Program Registry: names, IDLs and source-verification status of deployed programs, for any app | [lez-program-registry `module/`](https://github.com/jefdiesel/lez-program-registry/tree/main/module) |
+
+## How it differs from the template
+
+Two of the submodules hold several modules each, so:
+
+- [`modules.json`](modules.json) lists every module by path, and **Release all modules**
+  reads it instead of taking one module per submodule from `.gitmodules`;
+- each module has its own **Release \<module\>** workflow, with `module_path` pointing
+  inside its submodule (`submodules/logos-names/basecamp`, for example), which the release
+  action supports.
+
+Everything else is the template's: unsigned releases for now, four variants, the index
+rebuilt after each release. To publish a new version, bump a submodule pointer (moving its
+`metadata.json` version) and run its release workflow.
+
+---
+
+The template's guide follows.
+
 # logos-modules-release-base
 
 A **fork-me** starting point for running your own Logos module catalog.

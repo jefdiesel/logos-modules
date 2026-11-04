@@ -40,8 +40,19 @@ Two of the submodules hold several modules each, so:
   inside its submodule (`submodules/logos-names/basecamp`, for example), which the release
   action supports.
 
-Everything else is the template's: unsigned releases for now, four variants, the index
-rebuilt after each release. To publish a new version, bump a submodule pointer (moving its
+Everything else is the template's: unsigned releases for now, the index rebuilt after each
+release. Three variants: `darwin-arm64`, `linux-amd64` and `linux-arm64` (no module here
+builds for Windows).
+
+**macOS builds run on a self-hosted runner.** GitHub's hosted Apple-silicon runners were
+too busy to take a job, so the repository variable `RELEASE_BUILD_RUNNERS` sends only the
+`darwin-arm64` legs to a Mac mini labelled `lns-mac` (Xcode 16.4, Nix with the Logos binary
+cache). Linux builds stay on GitHub-hosted runners. Workflows from outside contributors need
+approval before they run, so a pull request can't reach that machine. Without the runner
+online, a macOS leg waits in the queue; delete the variable to go back to `macos-latest`.
+
+`rebuild-index.yml` runs on a schedule, which GitHub turns off in a fork: it was enabled by
+hand (`gh workflow enable rebuild-index.yml`). To publish a new version, bump a submodule pointer (moving its
 `metadata.json` version) and run its release workflow.
 
 ---

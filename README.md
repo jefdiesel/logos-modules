@@ -1,4 +1,4 @@
-# LNS and the LEZ Program Registry: a Logos module catalog
+# LNS, the LEZ Program Registry, and the LEZ Bridge: a Logos module catalog
 
 A module catalog for Logos Basecamp, forked from
 [`logos-co/logos-modules-release-base`](https://github.com/logos-co/logos-modules-release-base)
@@ -29,6 +29,18 @@ Then install from **Applications**.
 | `testimonial_ui` | ui_qml | A mini-app on the Wallet Provider SDK: post a testimonial on chain, approved in Names | [logos-names `apps/testimonial/`](https://github.com/jefdiesel/logos-names/tree/lez-0.4/apps/testimonial) |
 | `faucet_ui` | ui_qml | A mini-app on the Wallet Provider SDK: pick an account and ask a faucet for testnet tokens | [logos-names `apps/faucet/`](https://github.com/jefdiesel/logos-names/tree/lez-0.4/apps/faucet) |
 | `program_registry` | core | The LEZ Program Registry: names, IDLs and source-verification status of deployed programs, for any app | [lez-program-registry `module/`](https://github.com/jefdiesel/lez-program-registry/tree/main/module) |
+| `lez_bridge` | core | The private Ethereum ↔ LEZ bridge (RFP-022): registry reads, deposit planning, claim checks, relayed claims, send-backs, recovery and admin, for Basecamp and the Names Wallet | [names-evm-bridge `modules/lez_bridge/`](https://github.com/jefdiesel/names-evm-bridge/tree/main/modules/lez_bridge) |
+| `lez_bridge_ui` | ui_qml | The LEZ Bridge mini-app: registry view, deposit planning, claims, redemptions, recovery, privacy indicator and admin screens | [names-evm-bridge `modules/lez_bridge_ui/`](https://github.com/jefdiesel/names-evm-bridge/tree/main/modules/lez_bridge_ui) |
+
+### LEZ Bridge
+
+`lez_bridge` (core module) and `lez_bridge_ui` (QML mini-app) are built from the
+[`jefdiesel/names-evm-bridge`](https://github.com/jefdiesel/names-evm-bridge) submodule
+(`submodules/names-evm-bridge`) for the project's public LEZ 0.4 (`v0.4.0-rc3`) bridge test
+network and Sepolia (test funds only). `lez_bridge_ui` depends on `lez_bridge >= 0.1.0`;
+the Names Wallet can also host `lez_bridge` directly without installing `lez_bridge_ui`.
+Release individually with **Release lez_bridge** / **Release lez_bridge_ui**, or together
+with **Release all modules**.
 
 ## How it differs from the template
 

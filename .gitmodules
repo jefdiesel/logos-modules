@@ -24,3 +24,7 @@
 	path = submodules/lez-program-registry
 	url = https://github.com/jefdiesel/lez-program-registry
 	branch = main
+[submodule "submodules/names-evm-bridge"]
+	path = submodules/names-evm-bridge
+	url = https://github.com/jefdiesel/names-evm-bridge
+	branch = main

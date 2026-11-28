@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "name": "jefdiesel-modules",
-  "displayName": "LNS and the LEZ Program Registry",
-  "description": "Names (LNS names, posts, messages, and the Names Wallet with its provider SDK and two mini-apps) and the LEZ Program Registry, for the LEZ 0.4 testnet.",
+  "displayName": "LNS, LEZ Program Registry, and LEZ Bridge",
+  "description": "Names (LNS names, posts, messages, and the Names Wallet with its provider SDK and two mini-apps), the LEZ Program Registry, and the LEZ Bridge (private Ethereum <-> LEZ bridge core module and mini-app), for the LEZ 0.4 testnet.",
   "homepage": "https://github.com/jefdiesel/logos-modules",
   "indexUrl": "https://github.com/jefdiesel/logos-modules/releases/download/index/index.json",
   "trustedSigners": []

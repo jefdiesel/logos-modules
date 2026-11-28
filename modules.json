@@ -5,6 +5,8 @@
     "submodules/logos-names/basecamp",
     "submodules/logos-names/apps/testimonial",
     "submodules/logos-names/apps/faucet",
-    "submodules/lez-program-registry/module"
+    "submodules/lez-program-registry/module",
+    "submodules/names-evm-bridge/modules/lez_bridge",
+    "submodules/names-evm-bridge/modules/lez_bridge_ui"
   ]
 }

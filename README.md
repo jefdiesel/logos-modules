@@ -31,6 +31,7 @@ Then install from **Applications**.
 | `program_registry` | core | The LEZ Program Registry: names, IDLs and source-verification status of deployed programs, for any app | [lez-program-registry `module/`](https://github.com/jefdiesel/lez-program-registry/tree/main/module) |
 | `lez_bridge` | core | The private Ethereum ↔ LEZ bridge (RFP-022): registry reads, deposit planning, claim checks, relayed claims, send-backs, recovery and admin, for Basecamp and the Names Wallet | [names-evm-bridge `modules/lez_bridge/`](https://github.com/jefdiesel/names-evm-bridge/tree/main/modules/lez_bridge) |
 | `lez_bridge_ui` | ui_qml | The LEZ Bridge mini-app: registry view, deposit planning, claims, redemptions, recovery, privacy indicator and admin screens | [names-evm-bridge `modules/lez_bridge_ui/`](https://github.com/jefdiesel/names-evm-bridge/tree/main/modules/lez_bridge_ui) |
+| `lez_light_client` | core | The Ethereum light client on LEZ (RFP-021): an instance's checkpoint and chain, its verified Ethereum head, whether an execution block is recorded, attestations, and the follower job that keeps the instance following Ethereum; it reads the instance on the public Logos testnet by default | [names-evm-bridge `modules/lez_light_client/`](https://github.com/jefdiesel/names-evm-bridge/tree/main/modules/lez_light_client) |
 
 ### LEZ Bridge
 
@@ -41,6 +42,13 @@ network and Sepolia (test funds only). `lez_bridge_ui` depends on `lez_bridge >=
 the Names Wallet can also host `lez_bridge` directly without installing `lez_bridge_ui`.
 Release individually with **Release lez_bridge** / **Release lez_bridge_ui**, or together
 with **Release all modules**.
+
+### LEZ Light Client
+
+`lez_light_client` (core module) is built from the same submodule (`submodules/names-evm-bridge`). It reads the
+RFP-021 light client deployed on the public Logos testnet (LEZ v0.4.1, `https://testnet.lez.logos.co`) by default;
+`set_sequencer` and `set_instance` read another. It needs `beacon_api_module`, and optionally `lez_core` (for the follower's sends), both from
+the Logos catalog. Release it with **Release lez_light_client**, or with **Release all modules**.
 
 ## How it differs from the template
 
